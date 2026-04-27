@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NG // FÜHRUNGSBEWERBUNG // KALASHNIKOV</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold2: #f0d080;
+    --dark: #0a0a0c;
+    --darker: #060608;
+    --panel: #0f0f14;
+    --border: rgba(201,168,76,0.25);
+    --border2: rgba(201,168,76,0.5);
+    --text: #d4cfc4;
+    --muted: #6b6655;
+    --red: #8b1c1c;
+    --green: #1a4a1a;
+    --blue: #1a2a4a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--darker);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  /* Scanlines overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.06) 2px, rgba(0,0,0,0.06) 4px);
+    pointer-events: none; z-index: 9999;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--darker);
+    border-bottom: 1px solid var(--border2);
+    padding: 2rem 1rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .header-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .header-stars { color: var(--gold); font-size: 18px; letter-spacing: 0.5em; margin-bottom: 1rem; }
+  .header-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(18px, 4vw, 32px);
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .header-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+  }
+  .header-hex {
+    font-size: 28px; color: var(--gold); opacity: 0.4;
+    margin: 1rem 0 0;
+  }
+
+  /* ── ID CARD ── */
+  .id-card {
+    background: var(--panel);
+    border: 1px solid var(--border2);
+    max-width: 680px;
+    margin: 2rem auto;
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem;
+    position: relative;
+  }
+  .id-card::before {
+    content: 'HIGH COMMAND';
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    background: var(--panel);
+    padding: 0 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+  }
+  .id-field { display: flex; flex-direction: column; gap: 2px; }
+  .id-label { font-size: 10px; letter-spacing: 0.2em; color: var(--muted); font-family: 'Share Tech Mono', monospace; }
+  .id-value { font-family: 'Orbitron', sans-serif; font-size: 13px; color: var(--gold2); font-weight: 700; }
+  .id-status { color: #f0d080; }
+
+  /* ── MAIN ── */
+  .container { max-width: 780px; margin: 0 auto; padding: 0 1rem 4rem; }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    position: relative;
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(201,168,76,0.04);
+  }
+  .section-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; color: var(--muted);
+    min-width: 24px;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .section-body { padding: 1.5rem; }
+
+  /* ── TEXT ── */
+  p { color: var(--text); font-size: 15px; line-height: 1.8; margin-bottom: 0.75rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── STRENGTH GRID ── */
+  .strength-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .strength-item {
+    border: 1px solid var(--border);
+    padding: 1rem;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .strength-icon { font-size: 20px; color: var(--gold); }
+  .strength-name { font-family: 'Orbitron', sans-serif; font-size: 12px; color: var(--gold2); font-weight: 700; letter-spacing: 0.1em; }
+  .strength-desc { font-size: 13px; color: var(--muted); }
+
+  /* ── IMPROVEMENT LIST ── */
+  .improvement-list { display: flex; flex-direction: column; gap: 1rem; }
+  .imp-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .imp-num {
+    font-family: 'Orbitron', sans-serif; font-size: 11px;
+    color: var(--gold); min-width: 28px;
+    padding-top: 3px;
+  }
+  .imp-text { font-size: 15px; }
+  .imp-title { color: var(--gold2); font-weight: 700; font-size: 14px; display: block; margin-bottom: 2px; }
+
+  /* ── CONCEPT ── */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .concept-item {
+    border: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+  }
+  .concept-num { font-family: 'Orbitron', sans-serif; font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+  .concept-title { font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--gold2); font-size: 14px; margin-bottom: 4px; }
+  .concept-desc { font-size: 13px; color: var(--muted); }
+
+  /* ── EXPERIENCE ── */
+  .exp-category {
+    margin-bottom: 1.75rem;
+  }
+  .exp-category:last-child { margin-bottom: 0; }
+  .exp-cat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .exp-cat-label::before {
+    content: '';
+    display: inline-block; width: 6px; height: 6px;
+    border: 1px solid var(--gold);
+    transform: rotate(45deg);
+  }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .exp-card {
+    border: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+    background: rgba(201,168,76,0.03);
+    position: relative;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .exp-card.crime::before { background: var(--gold); opacity: 0.5; }
+  .exp-card.state::before { background: #4a7ec4; opacity: 0.6; }
+  .exp-faction {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.12em;
+    margin-bottom: 4px;
+  }
+  .exp-card.state .exp-faction { color: #7ab0f0; }
+  .exp-name {
+    font-weight: 700; font-size: 14px; color: var(--gold2);
+    display: block; margin-bottom: 2px;
+  }
+  .exp-card.state .exp-name { color: #b8d4f8; }
+  .exp-detail {
+    font-size: 13px; color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* ── RANK CONCEPT ── */
+  .rank-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+  }
+  .rank-group { }
+  .rank-group-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 0.15em;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .rank-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .rank-item {
+    display: flex; gap: 8px;
+    font-size: 13px; font-family: 'Share Tech Mono', monospace;
+  }
+  .rank-num { color: var(--muted); min-width: 28px; }
+  .rank-name { color: var(--text); }
+
+  /* ── PILLARS ── */
+  .pillars {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px; letter-spacing: 0.2em;
+    color: var(--muted); margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    line-height: 2;
+  }
+  footer .ng-stamp {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px; color: var(--gold);
+    opacity: 0.3; display: block;
+    margin-top: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-label">★ CLASSIFIED // FÜHRUNGSBEWERBUNG // ZUGANG: ALPHA ★</div>
+  <div class="header-stars">★ ★ ★</div>
+  <div class="header-title">NATIONAL GUARD</div>
+  <div class="header-sub">Bewerbung zur Leiterschaft — Interne Dokumentation</div>
+  <div class="header-hex">⬡</div>
+</div>
+
+<!-- ID CARD -->
+<div class="id-card">
+  <div class="id-field">
+    <span class="id-label">IC NAME</span>
+    <span class="id-value">MICHAEL KALASH</span>
+  </div>
+  <div class="id-field">
+    <span class="id-label">PASS-ID</span>
+    <span class="id-value">#243336</span>
+  </div>
+  <div class="id-field">
+    <span class="id-label">VISUM</span>
+    <span class="id-value">24</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 01 PERSONALAKTE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Personalakte</span>
+    </div>
+    <div class="section-body">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:1rem;">
+        <div class="id-field"><span class="id-label">Vorname</span><span class="id-value" style="font-size:15px;">Marc</span></div>
+        <div class="id-field"><span class="id-label">Alter</span><span class="id-value" style="font-size:15px;">18</span></div>
+        <div class="id-field"><span class="id-label">Discord</span><span class="id-value" style="font-size:15px;">0xmarcx0</span></div>
+        <div class="id-field"><span class="id-label">Charname</span><span class="id-value" style="font-size:15px;">Michaell Kalashnikov</span></div>
+        <div class="id-field"><span class="id-label">Pass-ID</span><span class="id-value" style="font-size:15px;">#243336</span></div>
+        <div class="id-field"><span class="id-label">Visum</span><span class="id-value" style="font-size:15px;">24</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 WARUM LEADER -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Warum Leader</span>
+    </div>
+    <div class="section-body">
+      <p>Ich möchte Leader der National Guard werden, da ich überzeugt bin, dass ich die nötige Stärke, Disziplin und Durchsetzungsfähigkeit besitze, um diese Organisation erfolgreich zu führen. Die NG ist eine der wichtigsten staatlichen Institutionen, wenn es um Sicherheit, Ordnung und Kontrolle geht – und genau dort sehe ich meine Stärken.</p>
+      <p>Ich habe bereits Erfahrungen im Umgang mit Stresssituationen, Teamarbeit und Führung gesammelt und weiß, wie wichtig klare Kommunikation und Struktur sind. Mein Ziel ist es, die National Guard nicht nur präsent, sondern auch respektiert und gefürchtet zu machen – eine Organisation, die intern stark funktioniert und extern ein klares Zeichen setzt.</p>
+      <p>Zudem reizt mich die Verantwortung, Entscheidungen zu treffen, Mitglieder zu fördern und gemeinsam als Einheit zu wachsen. Ich bin motiviert, aktiv Zeit zu investieren und die NG auf ein neues Level zu bringen.</p>
+    </div>
+  </div>
+
+  <!-- 03 STÄRKEN -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Stärken als Leader</span>
+    </div>
+    <div class="section-body">
+      <div class="strength-grid">
+        <div class="strength-item">
+          <div class="strength-icon">△</div>
+          <div class="strength-name">Führungsstärke</div>
+          <div class="strength-desc">Team motivieren, leiten und nachhaltig zusammenhalten.</div>
+        </div>
+        <div class="strength-item">
+          <div class="strength-icon">◆</div>
+          <div class="strength-name">Kommunikation</div>
+          <div class="strength-desc">Klare Ansagen und respektvoller Umgang als Selbstverständlichkeit.</div>
+        </div>
+        <div class="strength-item">
+          <div class="strength-icon">■</div>
+          <div class="strength-name">Durchsetzung</div>
+          <div class="strength-desc">Regeln konsequent umsetzen und für Ordnung sorgen.</div>
+        </div>
+        <div class="strength-item">
+          <div class="strength-icon">◇</div>
+          <div class="strength-name">Organisation</div>
+          <div class="strength-desc">Einsätze, Trainings und Abläufe strukturiert planen.</div>
+        </div>
+        <div class="strength-item">
+          <div class="strength-icon">▲</div>
+          <div class="strength-name">Teamfähigkeit</div>
+          <div class="strength-desc">Großer Wert auf Zusammenhalt und gegenseitigen Respekt.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 VERBESSERUNGSVORSCHLÄGE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Verbesserungsvorschläge</span>
+    </div>
+    <div class="section-body">
+      <div class="improvement-list">
+        <div class="imp-item">
+          <span class="imp-num">01</span>
+          <div class="imp-text"><span class="imp-title">Stärkere Präsenz im Staat</span>Mehr aktive Streifen und gezielte Einsätze, um die Sichtbarkeit der NG zu erhöhen.</div>
+        </div>
+        <div class="imp-item">
+          <span class="imp-num">02</span>
+          <div class="imp-text"><span class="imp-title">Mehr Globals / Locals anfahren</span>Regelmäßige Teilnahme an Events, Einsätzen und spontanen Situationen für lebendiges RP.</div>
+        </div>
+        <div class="imp-item">
+          <span class="imp-num">03</span>
+          <div class="imp-text"><span class="imp-title">Regelmäßige Konvois</span>Geplante Militärkonvois durch die Stadt für mehr Realismus und Abschreckung.</div>
+        </div>
+        <div class="imp-item">
+          <span class="imp-num">04</span>
+          <div class="imp-text"><span class="imp-title">Verbesserte Bewachung von Fort Zancudo</span>Strengere Kontrollen, feste Wachpläne und strukturierte Abläufe für maximale Sicherheit.</div>
+        </div>
+        <div class="imp-item">
+          <span class="imp-num">05</span>
+          <div class="imp-text"><span class="imp-title">Trainings &amp; Übungen</span>Regelmäßige interne Trainings – Schießübungen, Funkdisziplin, Verhalten im Einsatz.</div>
+        </div>
+        <div class="imp-item">
+          <span class="imp-num">06</span>
+          <div class="imp-text"><span class="imp-title">Mehr Interaktion mit anderen Fraktionen</span>Zusammenarbeit mit LSPD, FIB und anderen Organisationen für intensiveres und realistischeres RP.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 ORGANISATIONSKONZEPT -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Organisationskonzept</span>
+    </div>
+    <div class="section-body">
+      <div class="pillars">Konzept basierend auf drei Säulen: Struktur · Aktivität · Disziplin</div>
+      <div class="concept-grid">
+        <div class="concept-item">
+          <div class="concept-num">01</div>
+          <div class="concept-title">Klare Hierarchie</div>
+          <div class="concept-desc">Jeder kennt seine Rolle und Aufgaben, um Chaos zu vermeiden und effizient zu handeln.</div>
+        </div>
+        <div class="concept-item">
+          <div class="concept-num">02</div>
+          <div class="concept-title">Aktive Leitung</div>
+          <div class="concept-desc">Die Führungsebene ist präsent, ansprechbar und unterstützt Mitglieder aktiv.</div>
+        </div>
+        <div class="concept-item">
+          <div class="concept-num">03</div>
+          <div class="concept-title">Förderung der Mitglieder</div>
+          <div class="concept-desc">Neue werden eingearbeitet, erfahrene Mitglieder erhalten mehr Verantwortung.</div>
+        </div>
+        <div class="concept-item">
+          <div class="concept-num">04</div>
+          <div class="concept-title">Regelmäßige Aktivitäten</div>
+          <div class="concept-desc">Trainings, Konvois, Einsätze und Events für dauerhaftes, lebendiges RP.</div>
+        </div>
+        <div class="concept-item">
+          <div class="concept-num">05</div>
+          <div class="concept-title">Disziplin &amp; Respekt</div>
+          <div class="concept-desc">Klare Regeln und konsequente Konsequenzen für professionelles Auftreten.</div>
+        </div>
+        <div class="concept-item">
+          <div class="concept-num">06</div>
+          <div class="concept-title">Realistisches Militär-RP</div>
+          <div class="concept-desc">Authentisches Verhalten, Befehlsstrukturen und taktische Einsatzplanung.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 ERFAHRUNGEN -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Erfahrungen</span>
+    </div>
+    <div class="section-body">
+
+      <!-- CRIME -->
+      <div class="exp-category">
+        <div class="exp-cat-label">Crime</div>
+        <div class="exp-grid">
+          <div class="exp-card crime">
+            <div class="exp-faction">VAGOS</div>
+            <span class="exp-name">Vize (×2)</span>
+            <span class="exp-detail">Vizeleader + Turf</span>
+          </div>
+          <div class="exp-card crime">
+            <div class="exp-faction">BLOODS</div>
+            <span class="exp-name">Rang 10</span>
+            <span class="exp-detail">Höchster Rang</span>
+          </div>
+          <div class="exp-card crime">
+            <div class="exp-faction">MARA</div>
+            <span class="exp-name">Rang 10</span>
+            <span class="exp-detail">Höchster Rang</span>
+          </div>
+          <div class="exp-card crime">
+            <div class="exp-faction">GROVE</div>
+            <span class="exp-name">Rang 10</span>
+            <span class="exp-detail">Ausbildungsleitung</span>
+          </div>
+          <div class="exp-card crime">
+            <div class="exp-faction">BALLAS</div>
+            <span class="exp-name">Rang 10</span>
+            <span class="exp-detail">Höchster Rang</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAATLICH -->
+      <div class="exp-category">
+        <div class="exp-cat-label">Staatlich</div>
+        <div class="exp-grid">
+          <div class="exp-card state">
+            <div class="exp-faction">SAHP</div>
+            <span class="exp-name">Rang 23</span>
+            <span class="exp-detail">Colonel</span>
+          </div>
+          <div class="exp-card state">
+            <div class="exp-faction">USSS</div>
+            <span class="exp-name">Rang 12</span>
+            <span class="exp-detail">Staff Sergeant</span>
+          </div>
+          <div class="exp-card state">
+            <div class="exp-faction">LSPD</div>
+            <span class="exp-name">Rang 13</span>
+            <span class="exp-detail">Master Sergeant</span>
+          </div>
+          <div class="exp-card state">
+            <div class="exp-faction">NG</div>
+            <span class="exp-name">Rang 14</span>
+            <span class="exp-detail">First Sergeant</span>
+          </div>
+          <div class="exp-card state">
+            <div class="exp-faction">MD</div>
+            <span class="exp-name">Praktikant</span>
+            <span class="exp-detail">Medical Department</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 07 RANGKONZEPT -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Rangkonzept</span>
+    </div>
+    <div class="section-body">
+      <div class="rank-columns">
+
+        <div class="rank-group">
+          <div class="rank-group-title">Genstab — Curator von Abteilungen (28–30)</div>
+          <ul class="rank-list">
+            <li class="rank-item"><span class="rank-num">30</span><span class="rank-name">General of the Army</span></li>
+            <li class="rank-item"><span class="rank-num">29</span><span class="rank-name">Lieutenant General</span></li>
+            <li class="rank-item"><span class="rank-num">28</span><span class="rank-name">Major General</span></li>
+          </ul>
+        </div>
+
+        <div class="rank-group">
+          <div class="rank-group-title">Stabsoffizier — Abteilungsleitung (25–27)</div>
+          <ul class="rank-list">
+            <li class="rank-item"><span class="rank-num">27</span><span class="rank-name">Brigadier General</span></li>
+            <li class="rank-item"><span class="rank-num">26</span><span class="rank-name">Colonel</span></li>
+            <li class="rank-item"><span class="rank-num">25</span><span class="rank-name">Lieutenant Colonel</span></li>
+          </ul>
+        </div>
+
+        <div class="rank-group">
+          <div class="rank-group-title">High Command (21–24)</div>
+          <ul class="rank-list">
+            <li class="rank-item"><span class="rank-num">24</span><span class="rank-name">Major of the Army</span></li>
+            <li class="rank-item"><span class="rank-num">23</span><span class="rank-name">Captain</span></li>
+            <li class="rank-item"><span class="rank-num">22</span><span class="rank-name">First Lieutenant</span></li>
+            <li class="rank-item"><span class="rank-num">21</span><span class="rank-name">Second Lieutenant</span></li>
+          </ul>
+        </div>
+
+        <div class="rank-group">
+          <div class="rank-group-title">Command (15–20)</div>
+          <ul class="rank-list">
+            <li class="rank-item"><span class="rank-num">20</span><span class="rank-name">Sergeant Major of the Army</span></li>
+            <li class="rank-item"><span class="rank-num">19</span><span class="rank-name">Command Sergeant Major</span></li>
+            <li class="rank-item"><span class="rank-num">18</span><span class="rank-name">Sergeant Major</span></li>
+            <li class="rank-item"><span class="rank-num">17</span><span class="rank-name">First Sergeant</span></li>
+            <li class="rank-item"><span class="rank-num">16</span><span class="rank-name">Chief Warrant Officer</span></li>
+            <li class="rank-item"><span class="rank-num">15</span><span class="rank-name">First Warrant Officer</span></li>
+          </ul>
+        </div>
+
+        <div class="rank-group">
+          <div class="rank-group-title">Veteran (14)</div>
+          <ul class="rank-list">
+            <li class="rank-item"><span class="rank-num">14</span><span class="rank-name">Warrant Officer</span></li>
+          </ul>
+        </div>
+
+        <div class="rank-group">
+          <div class="rank-group-title">Offizier (09–13)</div>
+          <ul class="rank-list">
+            <li class="rank-item"><span class="rank-num">13</span><span class="rank-name">Master Sergeant</span></li>
+            <li class="rank-item"><span class="rank-num">12</span><span class="rank-name">Sergeant First Class</span></li>
+            <li class="rank-item"><span class="rank-num">11</span><span class="rank-name">Staff Sergeant</span></li>
+            <li class="rank-item"><span class="rank-num">10</span><span class="rank-name">Sergeant</span></li>
+            <li class="rank-item"><span class="rank-num">09</span><span class="rank-name">Corporal</span></li>
+          </ul>
+        </div>
+
+        <div class="rank-group">
+          <div class="rank-group-title">Soldat (04–08)</div>
+          <ul class="rank-list">
+            <li class="rank-item"><span class="rank-num">08</span><span class="rank-name">Specialist</span></li>
+            <li class="rank-item"><span class="rank-num">07</span><span class="rank-name">Private First Class</span></li>
+            <li class="rank-item"><span class="rank-num">06</span><span class="rank-name">Private Second Class</span></li>
+            <li class="rank-item"><span class="rank-num">05</span><span class="rank-name">Private</span></li>
+            <li class="rank-item"><span class="rank-num">04</span><span class="rank-name">Recruit</span></li>
+          </ul>
+        </div>
+
+        <div class="rank-group">
+          <div class="rank-group-title">XXX (01–03)</div>
+          <ul class="rank-list">
+            <li class="rank-item"><span class="rank-num">03</span><span class="rank-name">Praktikant</span></li>
+            <li class="rank-item"><span class="rank-num">02</span><span class="rank-name">Facility Manager</span></li>
+            <li class="rank-item"><span class="rank-num">01</span><span class="rank-name">Suspendiert</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  NATIONAL GUARD // CLASSIFIED<br>
+  BEWERBER: MICHAELL KALASHNIKOV // PASS #243336<br>
+  VISUM 24 // ZUGANG: ALPHA
+  <span class="ng-stamp">NG</span>
+</footer>
+
+</body>
+</html>
